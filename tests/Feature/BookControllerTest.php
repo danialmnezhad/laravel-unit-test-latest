@@ -7,7 +7,8 @@ use Tests\TestCase;
 use App\Models\Book;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Illuminate\Http\UploadedFile;
-
+use Database\Factories\BookFactory;
+use Illuminate\Pagination\LengthAwarePaginator;
 class BookControllerTest extends TestCase
 {
     use RefreshDatabase;
@@ -94,5 +95,45 @@ class BookControllerTest extends TestCase
       }else{
        $response->assertSessionHas('success_msg'); 
       }
+    }
+    protected function init_list_of_books(){
+      foreach(BookFactory::get_titles() as $title){
+       foreach(BookFactory::get_authors() as $author){
+        foreach([0, 1] as $availability){
+          Book::create([
+            'title'=>$title, 'author'=>$author, 
+            'is_available'=>$availability
+          ]);  
+        }
+       }
+      }     
+    }
+    public static function get_search_test_data(){
+      return [
+        'search 1'=>[
+         'query'=>['s'=>'science', 'author'=>'danial'], 
+         'expected_count'=>2,
+        ],
+        'search 2'=>[
+         'query'=>['s'=>'', 'author'=>'famous'],
+         'expected_count'=>2 * 2,
+        ],
+        'search 3'=>[
+            'query'=>[],
+            'expected_count'=>2 * 2 * 2,
+        ]
+      ];  
+    }
+    #[DataProvider('get_search_test_data')]
+    public function test_search($query = [], $expected_count = 0){
+     $book = Book::first();
+     $book->delete();   
+     $this->init_list_of_books();   
+     $response = $this->get(route('books.search', $query));
+     $response->assertStatus(200);
+     $response->assertViewIs('books.search');
+     $paginator = $response->viewData('data');
+     $this->assertInstanceOf(LengthAwarePaginator::class, $paginator);
+     $this->assertEquals($expected_count, $paginator->total());
     }
 }
