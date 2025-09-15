@@ -8,15 +8,17 @@ use App\BookCheckout\CheckoutValidationRequest;
 use App\BookCheckout\CheckoutValidationRequestFactory;
 use Illuminate\Support\Facades\DB;
 use App\Repositories\BookCheckoutRepository;
+use App\Services\Log\LogManager;
 
 class CheckoutService {
     public function __construct(public readonly CheckoutValidationContract $validation, 
      public readonly CheckoutValidationRequestFactory $validation_request_factory, 
       public readonly UserRepository $user_repo,
       public readonly BookRepository $book_repo, 
-      public readonly BookCheckoutRepository $checkout_repo){
+      public readonly BookCheckoutRepository $checkout_repo, 
+      public readonly LogManager $log_manager){
     }
-    public function checkout(CheckoutDataContract $checkout_data) : array{
+    public function checkout(CheckoutDataContract $checkout_data) : ?array{
      try{
        $user = $this->user_repo->find_or_fail($checkout_data->get_user_id());
        $book = $this->book_repo->find_or_fail($checkout_data->get_book_id());
@@ -34,7 +36,8 @@ class CheckoutService {
        }
        return $validation_result;
      }catch(\Exception $ex){
-        var_dump($ex);exit;
+      $this->log_manager->log_exception($ex);
+      return null;
      }
     }
 }

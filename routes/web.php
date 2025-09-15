@@ -16,6 +16,7 @@ Route::as('books.')->prefix('books')->group(function(){
  Route::get('', [BookController::class, 'search'])->name('search');   
  Route::post('', [BookController::class, 'store'])->name('store');   
  Route::group(['prefix'=>"{book_id}"], function(){
+  Route::get('details', [BookController::class, 'view_book_details'])->name('details');  
   Route::get('edit', [BookController::class, 'edit'])->name('edit');  
   Route::put('', [BookController::class, 'update'])->name('update');
  });
