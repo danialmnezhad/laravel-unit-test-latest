@@ -13,7 +13,7 @@ class HttpRequestBookData implements BookDataContract {
     }
 
     public function get_author() : string {
-        return $this->req->input('author');
+        return (string) $this->req->input('author');
     }
 
     public function get_description() : string {

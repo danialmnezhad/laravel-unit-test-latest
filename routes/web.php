@@ -14,6 +14,8 @@ Route::get('login', [AuthController::class, 'show_login_page'])->name('login.pag
 Route::as('books.')->prefix('books')->group(function(){
  Route::post('', [BookController::class, 'store'])->name('store');   
  Route::group(['prefix'=>"{book_id}"], function(){
+  Route::get('edit', [BookController::class, 'edit'])->name('edit');  
   Route::put('', [BookController::class, 'update'])->name('update');
  });
 });
+Route::get('new-book', [BookController::class, 'new_book'])->name('new-book');

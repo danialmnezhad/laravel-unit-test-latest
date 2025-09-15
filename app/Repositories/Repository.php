@@ -19,4 +19,7 @@ abstract class Repository {
     public function update(Model $model, array $data){
         return $model->update($data);
     }
+    public function find_or_fail($id){
+        return $this->model->findOrFail($id);
+    }
 }
