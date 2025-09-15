@@ -12,6 +12,7 @@ Route::post('register', [AuthController::class, 'register'])->name('register.pos
 Route::post('login', [AuthController::class, 'login'])->name('login');
 Route::get('login', [AuthController::class, 'show_login_page'])->name('login.page');
 Route::as('books.')->prefix('books')->group(function(){
+ Route::get('', [BookController::class, 'search'])->name('search');   
  Route::post('', [BookController::class, 'store'])->name('store');   
  Route::group(['prefix'=>"{book_id}"], function(){
   Route::get('edit', [BookController::class, 'edit'])->name('edit');  

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\BookRequest;
 use App\Services\Book\BookService;
 use App\Services\Book\HttpRequestBookData;
+use App\ModelSearch\BookSearch;
 
 class BookController extends Controller
 {
@@ -25,5 +26,9 @@ class BookController extends Controller
        return redirect()->route('books.edit', ['book_id'=>$book_id])->with('success_msg', 'Book updated successfuly'); 
       }
       return redirect()->route('books.edit', ['book_id'=>$book_id])->with('failure_msg', 'Failed to update book');
+    }
+    public function search(Request $req, BookSearch $bs){
+      $data = $bs->paginate($req->all());
+      return view('books.search', compact('data'));
     }
 }

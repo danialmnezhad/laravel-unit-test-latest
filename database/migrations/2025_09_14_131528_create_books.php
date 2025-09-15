@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('author');
             $table->text('description');
             $table->string('image_path');
+            $table->boolean('is_available')->default(true);
             $table->timestamps();
         });
     }
