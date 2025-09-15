@@ -29,7 +29,11 @@ class BookFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title'=>'some title',
+            'description'=>'some description',
+            'is_available'=>1,
+            'image_path'=>'',
+            'author'=>'some author'
         ];
     }
 }

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BookCheckoutController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,3 +21,6 @@ Route::as('books.')->prefix('books')->group(function(){
  });
 });
 Route::get('new-book', [BookController::class, 'new_book'])->name('new-book');
+Route::prefix('book-checkouts')->as('book-checkouts.')->group(function(){
+ Route::post('', [BookCheckoutController::class, 'checkout'])->name('checkout');
+});
