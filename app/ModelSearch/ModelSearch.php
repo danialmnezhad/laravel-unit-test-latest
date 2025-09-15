@@ -23,4 +23,7 @@ abstract class ModelSearch {
   public function paginate(array $filters = []){
    return $this->search($filters)->paginate($this->per_page); 
   }
+  public function get_definition() : array{
+    return $this->definition();
+  }
 }
