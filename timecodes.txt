@@ -1,0 +1,28 @@
+00:00 RegistrationRequest Unit Test
+14:28 Implement UserRepository and Unit Test User Creation
+26:36 Implement LogManager, User Creation Service and Unit Test User Creation
+42:27 Implement User Registration Service and It's Unit Test
+54:37 Implement Welcome Email Submission and It's Unit Test
+01:09:34 Implement failedValidation Method of Registration Request and It's Unit Test
+01:24:45 Implement Registration Endpoint and It's Feature Test
+01:32:57 Implement LoginStrategy and WebLogin
+01:38:24 Improve WebLogin and Implement It's Unit Test
+01:50:51 Implement SanctumLogin
+01:53:18 Implement SanctumLogin Unit Test
+02:03:41 Implement Authentication Service
+02:16:54 Fix Authentication Service and WebLogin Issues and Implement Authentication Endpoint
+02:29:19 Implement Authentication Service Feature Test
+02:40:26 Implement Authentication Service Unit Test
+03:05:56 Implement BookRequest and It's Unit Test
+03:31:18 Implement Book Service To Create Book
+03:55:14 Implement Image Saving Functionality In Book Service
+04:13:55 Implement Book Update In Book Service
+04:23:45 Finish Store and Update Methods of Book Controller, Fix Book Service Bugs and Feature Test Book Controller
+04:51:02 Implement Book Service Unit Test
+05:15:27 Implement Model Search and Book Searching Functionality
+05:29:31 Implement Book Searching Endpoint Feature Test
+05:43:32 Implement Search Method Unit Test of Model Search
+05:48:36 Implement Book Checkout Service - Part 1
+06:07:04 Implement Book Checkout Service - Part 2
+06:44:05 Implement Checkout Endpoint of Checkout Controller and It's Feature Test
+07:03:45 Implement Book Checkout Service Unit Test
